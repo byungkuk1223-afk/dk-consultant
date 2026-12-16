@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
 import "../globals.css";
+import JsonLd from "@/components/JsonLd";
+import { organizationLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "DK Consultants | Power Plant & Environment Advisory",
-  description:
-    "DK Consultants is a Korean project development advisor whose Power Plant & Environment practice combines plant engineering, commercial structuring, and project finance in one team, working on the owner's side.",
-  keywords:
-    "owner's engineer, engineering management, power plant, carbon capture, CCS, waste-to-energy, project finance, feasibility study, DK Consultants",
-};
+// Titles, descriptions, canonical, and Open Graph are set by each page (lib/seo.ts).
 
 export default function RootLayout({
   children,
@@ -21,7 +16,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
       </head>
-      <body>{children}</body>
+      <body>
+        <JsonLd data={organizationLd} />
+        {children}
+      </body>
     </html>
   );
 }

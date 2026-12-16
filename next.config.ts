@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // 404 page for addresses that match no route (app/global-not-found.tsx); needed because English and Korean have separate root layouts.
+  experimental: { globalNotFound: true },
+  // Keep preview deployments out of search. Production must never send this header.
+  async headers() {
+    return process.env.VERCEL_ENV === "preview" ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] : [];
+  },
   async redirects() {
     const base = [{ source: "/healthcare", destination: "/about", permanent: true },
       { source: "/projects/49", destination: "/projects/46", permanent: true },

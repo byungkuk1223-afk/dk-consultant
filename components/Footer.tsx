@@ -15,6 +15,7 @@ export default function Footer() {
       <div className="rg" style={{ maxWidth: 1200, margin: "0 auto", padding: "56px 24px 40px", display: "grid", gridTemplateColumns: "minmax(0,1.4fr) repeat(3, minmax(0,1fr))", gap: 36 }}>
         <div>
           <a href={lnk("/")}><img src="/logo-wordmark.png" alt={tr("DK Consultants")} style={{ height: 26, width: "auto", filter: "brightness(0) invert(1)", marginBottom: 20 }} /></a>
+          <p style={{ fontSize: 13, lineHeight: 1.8, color: "#fff" }}>{tr("DK Consultants (DKC)")}</p>
           <p style={{ fontSize: 13, lineHeight: 1.8, fontWeight: 300 }}>
             {tr("#303, Gana Plaza, 10-7, Hwangsaeul-ro 258 beon-gil,")}<br />{tr("Bundang-gu, Seongnam-si, Gyeonggi-do 13595, Korea")}</p>
           <p style={{ fontSize: 13, lineHeight: 1.8, fontWeight: 300, marginTop: 8 }}>

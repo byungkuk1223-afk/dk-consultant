@@ -1,0 +1,108 @@
+// Search and link-preview metadata: titles, descriptions, canonical, hreflang, Open Graph, and structured data.
+import type { Metadata } from "next";
+import { KO } from "@/i18n/ko";
+import { SITE_URL } from "@/lib/siteUrl";
+import { switchPath, type Lang } from "@/lib/i18nPath";
+import { SEO_PAGES } from "@/data/seo";
+import { marketBySlug, serviceBySlug } from "@/data/site";
+import { projects } from "@/data/projects";
+import { profileFor } from "@/data/projectProfiles";
+import { teamProjectBySlug } from "@/data/teamProjects";
+
+const BRAND: Record<Lang, string> = { en: "DK Consultants (DKC)", ko: "디케이컨설턴츠(DKC)" };
+const OG_IMAGE = { url: `${SITE_URL}/img/site/og-dkc.jpg`, width: 1200, height: 630, alt: "DK Consultants (DKC): Energy & Infrastructure Advisory" };
+
+const tr = (s: string, lang: Lang) => (lang === "ko" ? (KO[s] ?? s) : s);
+
+/** Absolute address of a page (given by its English path) in both languages. */
+export const langUrls = (path: string) => ({ en: `${SITE_URL}${path}`, ko: `${SITE_URL}${switchPath(path, "ko")}` });
+
+/** Shorten to what search results show, ending at a word. */
+function clip(s: string, lang: Lang) {
+  const max = lang === "ko" ? 110 : 170;
+  if (s.length <= max) return s;
+  return `${s.slice(0, s.lastIndexOf(" ", max)).replace(/[\s,;:.·–-]+$/, "")}…`;
+}
+
+function pageMeta(path: string, lang: Lang, title: string, description: string): Metadata {
+  const urls = langUrls(path);
+  const full = path === "/" ? title : `${title} | ${BRAND[lang]}`;
+  const desc = clip(description, lang);
+  return {
+    title: full,
+    description: desc,
+    alternates: { canonical: urls[lang], languages: { en: urls.en, ko: urls.ko, "x-default": urls.en } },
+    openGraph: {
+      type: "website",
+      siteName: BRAND.en,
+      title: full,
+      description: desc,
+      url: urls[lang],
+      locale: lang === "ko" ? "ko_KR" : "en_US",
+      alternateLocale: lang === "ko" ? "en_US" : "ko_KR",
+      images: [OG_IMAGE],
+    },
+    twitter: { card: "summary_large_image", title: full, description: desc, images: [OG_IMAGE.url] },
+  };
+}
+
+export const staticMeta = (path: string, lang: Lang) => pageMeta(path, lang, SEO_PAGES[path][lang].title, SEO_PAGES[path][lang].description);
+
+// Detail pages. An unknown address gets no metadata here; the page itself returns 404.
+export function marketMeta(slug: string, lang: Lang): Metadata {
+  const m = marketBySlug(slug);
+  return m ? pageMeta(`/markets/${slug}`, lang, tr(m.name, lang), tr(m.text, lang)) : {};
+}
+
+export function serviceMeta(slug: string, lang: Lang): Metadata {
+  const s = serviceBySlug(slug);
+  return s ? pageMeta(`/services/${slug}`, lang, tr(s.title, lang), tr(s.short, lang)) : {};
+}
+
+export function projectMeta(id: string, lang: Lang): Metadata {
+  const p = projects.find((x) => String(x.id) === id);
+  if (!p) return {};
+  const summary = profileFor(p.id)?.summary;
+  return pageMeta(`/projects/${id}`, lang, tr(p.title, lang), summary ? tr(summary, lang) : `${tr(p.title, lang)}. ${tr(p.category, lang)}.`);
+}
+
+export function teamMeta(slug: string, lang: Lang): Metadata {
+  const t = teamProjectBySlug(slug);
+  return t ? pageMeta(`/team-experience/${slug}`, lang, tr(t.title, lang), tr(t.short, lang)) : {};
+}
+
+// Structured data (schema.org)
+const ORG_ID = `${SITE_URL}/#organization`;
+
+export const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: "DK Consultants",
+  legalName: "DK Consultants Co., Ltd.",
+  alternateName: ["DKC", "디케이컨설턴츠"],
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/img/site/logo-dkc.png`,
+  email: "dkc_info@dk-consultant.com",
+  telephone: "+82-31-603-4845",
+  faxNumber: "+82-31-603-0079",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "#303, Gana Plaza, 10-7, Hwangsaeul-ro 258beon-gil, Bundang-gu",
+    addressLocality: "Seongnam-si",
+    addressRegion: "Gyeonggi-do",
+    postalCode: "13595",
+    addressCountry: "KR",
+  },
+};
+
+export const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "DK Consultants",
+  alternateName: ["DKC", "디케이컨설턴츠"],
+  url: `${SITE_URL}/`,
+  inLanguage: ["en", "ko"],
+  publisher: { "@id": ORG_ID },
+};

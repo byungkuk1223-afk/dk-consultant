@@ -4,8 +4,9 @@
 // Translations are keyed by the English text, so data and logic stay in English and only the displayed text changes.
 // A string with no Korean entry falls back to the English text.
 import { createContext, useContext } from "react";
+import { switchPath, type Lang } from "@/lib/i18nPath";
 
-export type Lang = "en" | "ko";
+export { switchPath, type Lang };
 type Dict = Record<string, string>;
 type Vars = Record<string, string | number>;
 
@@ -16,12 +17,6 @@ export function LangProvider({ lang, dict, children }: { lang: Lang; dict: Dict;
 }
 
 export const LANG_COOKIE = "lang";
-
-/** Path of the same page in the other language. */
-export function switchPath(path: string, to: Lang) {
-  const bare = path === "/ko" ? "/" : path.startsWith("/ko/") ? path.slice(3) : path;
-  return to === "ko" ? (bare === "/" ? "/ko" : `/ko${bare}`) : bare;
-}
 
 export function useI18n() {
   const { lang, dict } = useContext(Ctx);
