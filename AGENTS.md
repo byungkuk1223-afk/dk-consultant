@@ -23,5 +23,16 @@ Whenever you add or change any displayed English text (data files, page/componen
 3. Run `npm run i18n:check` and fix everything it lists before pushing.
 4. Open the changed page under `/ko` and look for leftover English. The check does not see plain strings
    in component constants that are rendered through `tr(x.field)`.
-5. New pages: add `app/ko/<path>/page.tsx` that re-exports the English page
-   (`export { default } from "@/app/(en)/<path>/page";`).
+5. New pages: the page itself is a client component in `app/(en)/<path>/View.tsx`. Add two small server files that
+   render it and set its metadata: `app/(en)/<path>/page.tsx` and `app/ko/<path>/page.tsx` (copy an existing pair,
+   for example `about`). Add the English and Korean title and description to `data/seo.ts`; this also adds the
+   page to `sitemap.xml`.
+
+# SEO rules
+
+- All absolute addresses come from `SITE_URL` (`lib/siteUrl.ts`). Never write the domain anywhere else.
+- Never add a redirect to the official domain, `X-Frame-Options`, or CSP `frame-ancestors` while the official domain
+  still shows this site in an iframe. See `docs/seo-domain-migration.md`.
+- Old PHP addresses: `lib/legacyRedirects.ts`. Redirect only to a matching page; everything else stays a 404.
+- After changing routes, redirects, or metadata: `npm run build && npm start`, then
+  `npm run seo:check -- http://localhost:3000`.
