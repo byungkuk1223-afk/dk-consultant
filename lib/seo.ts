@@ -11,6 +11,8 @@ import { teamProjectBySlug } from "@/data/teamProjects";
 import { postBySlug, type Post } from "@/lib/posts";
 
 const BRAND: Record<Lang, string> = { en: "DK Consultants (DKC)", ko: "디케이컨설턴츠(DKC)" };
+/** Site name shown above the address in search results: the same here and in websiteLd. */
+const SITE_NAME = "DK Consultants";
 const OG_IMAGE = { url: `${SITE_URL}/img/site/og-dkc.jpg`, width: 1200, height: 630, alt: "DK Consultants (DKC): Energy & Infrastructure Advisory" };
 
 /** Korean text for server components (client components use useI18n). */
@@ -36,7 +38,7 @@ function pageMeta(path: string, lang: Lang, title: string, description: string):
     alternates: { canonical: urls[lang], languages: { en: urls.en, ko: urls.ko, "x-default": urls.en } },
     openGraph: {
       type: "website",
-      siteName: BRAND.en,
+      siteName: SITE_NAME,
       title: full,
       description: desc,
       url: urls[lang],
@@ -96,7 +98,9 @@ export const organizationLd = {
   legalName: "DK Consultants Co., Ltd.",
   alternateName: ["DKC", "디케이컨설턴츠"],
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/img/site/logo-dkc.png`,
+  logo: `${SITE_URL}/img/site/logo-dkc-square.png`,
+  description: SEO_PAGES["/"].en.description,
+  foundingDate: "2016",
   email: "dkc_info@dk-consultant.com",
   telephone: "+82-31-603-4845",
   faxNumber: "+82-31-603-0079",
@@ -114,7 +118,7 @@ export const websiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
-  name: "DK Consultants",
+  name: SITE_NAME,
   alternateName: ["DKC", "디케이컨설턴츠"],
   url: `${SITE_URL}/`,
   inLanguage: ["en", "ko"],

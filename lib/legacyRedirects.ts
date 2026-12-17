@@ -14,13 +14,16 @@ const PAGES: Record<string, string> = {
   "/sub/performance.php": "/projects",
   // Second PHP site ("_new")
   "/sub/sub_01_01_new.php": "/about", // Company profile
+  "/sub/sub_01_01_new2.php": "/about", // Company profile, later version
   "/sub/sub_01_02_new.php": "/about", // History
+  "/sub/sub_01_03_new.php": "/about", // Company structure
   "/sub/sub_01_04_new.php": "/people",
   "/sub/sub_02_01_new.php": "/services/financial", // Public private partnership
   "/sub/sub_02_02_new.php": "/about", // Healthcare (same target as /healthcare)
   "/sub/sub_03_01_new.php": "/services/financial", // Financial advisory
   "/sub/sub_03_02_new.php": "/about", // Healthcare advisory
   "/sub/sub_05_02_new.php": "/contact", // Address & number
+  "/sub/sub_06_01.php": "/career",
 };
 
 // /bbs/board.php?bo_table=…
