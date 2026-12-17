@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-17",
+  "image": "/img/site/battery-behind-the-meter.jpg",
+  "services": ["development", "financial", "commercial"],
+  "video": {
+    "id": "TSxhCPid9hI",
+    "image": "/img/site/video-battery-australia.jpg",
+    "length": "2:53",
+    "title": {
+      "en": "Why this battery gets paid to charge: Australia's power market in three minutes",
+      "ko": "충전하면서 돈을 받는 배터리: 3분으로 보는 호주 전력시장 (영어 영상)"
+    }
+  },
+  "title": {
+    "en": "How a Behind-the-Meter Battery Earns Money in Australia",
+    "ko": "호주에서 공장 안 배터리가 수익을 내는 방법"
+  },
+  "description": {
+    "en": "A battery inside a factory site can trade in Australia's wholesale market on its own meter. How it earns, why the margin has halved in a year, and what to check first.",
+    "ko": "호주에서는 공장 부지 안의 배터리도 별도 계량기로 전력 도매시장에서 거래할 수 있습니다. 수익 구조, 1년 새 절반이 된 가격 차이, 투자 전 확인할 점을 정리했습니다."
+  }
+}

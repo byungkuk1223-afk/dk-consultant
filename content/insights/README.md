@@ -19,6 +19,8 @@
 - 내부 링크는 두 언어 모두 영문 주소로 씁니다(예: `/services/development`). 국문 페이지에서는 `/ko`가 자동으로 붙습니다.
 - `title`은 국문 30자, 영문 65자 안팎, `description`은 국문 110자, 영문 170자 이내로 씁니다. 설명이 이보다 길면 자동으로 줄입니다.
 - `services`에는 `engineering`, `commercial`, `financial`, `development` 중에서 고릅니다. 첫 번째가 글의 분류로 표시됩니다.
+- 유튜브 영상을 넣으려면 `post.json`에 `video`를 추가합니다(선택). 첫 번째 `##` 제목 바로 앞에 나옵니다. 대표 이미지는 16:9로 `public/img/site`에 둡니다.
+  `"video": { "id": "유튜브 영상 ID", "image": "/img/site/….jpg", "length": "2:53", "title": { "en": "…", "ko": "…" } }`
 - 내용을 실제로 고쳤을 때만 `"updated": "YYYY-MM-DD"`를 추가합니다.
 
 ## 발행 전 확인

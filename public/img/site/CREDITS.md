@@ -32,6 +32,14 @@ Files named dkc-*.jpg are DKC's own photos (see the table at the end).
 | case-34.jpg | https://unsplash.com/photos/TF-DL_2L1JM |
 | case-50.jpg | https://unsplash.com/photos/Wb4vcBqyGT8 |
 
+## Video images
+
+| File | Source | Used on |
+|---|---|---|
+| video-dkc-intro.jpg | Thumbnail of DKC's introduction video (YouTube C30Tx91vbMs) | Home, /about |
+| video-battery-australia.jpg | Thumbnail of DKC's video on Australian batteries (YouTube TSxhCPid9hI) | Insights: behind-the-meter battery |
+| battery-behind-the-meter.jpg | Frame of the same video, text removed | Insights: behind-the-meter battery (card, hero, link preview) |
+
 ## DKC photos
 
 Taken by DKC staff on project site visits. Resized and cropped for the web; EXIF/GPS metadata removed.

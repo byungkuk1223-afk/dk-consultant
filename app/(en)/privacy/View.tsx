@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 
 // Privacy policy (Personal Information Protection Act of Korea, Article 30).
 // Items marked for confirmation in 홈페이지_확인필요사항.md must be checked by DKC before relying on this text.
-const EFFECTIVE = "21 November 2026";
+const EFFECTIVE = "17 December 2026";
 
 const SECTIONS: { t: string; p: (string | string[])[] }[] = [
   {
@@ -70,9 +70,17 @@ const SECTIONS: { t: string; p: (string | string[])[] }[] = [
     ],
   },
   {
-    t: "9. Cookies",
+    t: "9. Cookies and content from other services",
     p: [
       "This website does not use cookies or similar technologies to collect or track personal information, and does not use advertising or analytics trackers.",
+      "If you choose a language with the EN | KO switch, a cookie remembers that choice for up to one year. It holds only the language and does not identify you.",
+      "Some content on this website comes from services of Google LLC (United States). When it is loaded, your browser connects to Google, and Google receives information such as your IP address, your browser and device, and the address of this website.",
+      [
+        "Videos (YouTube): until you press play, only a still image stored on this website is shown and no connection is made to YouTube. When you press play, the YouTube player is loaded and may store cookies or similar data on your device. If you do not want this, please do not play the video.",
+        "Map (Google Maps): the map on the Contact page is loaded when that page is opened and may store cookies on your device.",
+        "Fonts (Google Fonts): the fonts are loaded from Google's servers on every page.",
+      ],
+      "Google handles this information under its own privacy policy (policies.google.com/privacy). You can block or delete cookies in your browser settings; the rest of this website works without them.",
     ],
   },
   {

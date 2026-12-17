@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
+import VideoEmbed from "@/components/VideoEmbed";
 import ScrollHeader from "@/components/insights/ScrollHeader";
 import { PostCards, topicOf } from "@/components/insights/PostCards";
 import { serviceBySlug } from "@/data/site";
@@ -50,6 +51,7 @@ export function InsightArticle({ slug, lang }: { slug: string; lang: Lang }) {
   if (!post) notFound();
   const tr = (s: string) => translate(s, lang);
   const { html, toc } = renderPost(slug, lang);
+  const introEnd = Math.max(html.indexOf("<h2"), 0);
   const score = (s: string[]) => s.filter((x) => (post.services as string[]).includes(x)).length;
   const others = POSTS.filter((p) => p.slug !== slug).sort((a, b) => score(b.services) - score(a.services)).slice(0, 3);
 
@@ -74,7 +76,18 @@ export function InsightArticle({ slug, lang }: { slug: string; lang: Lang }) {
           </header>
 
           <div className="post-grid">
-            <div className="post-body" dangerouslySetInnerHTML={{ __html: html }} />
+            {post.video ? (
+              <div className="post-body">
+                <div dangerouslySetInnerHTML={{ __html: html.slice(0, introEnd) }} />
+                <figure className="post-video">
+                  <VideoEmbed id={post.video.id} image={post.video.image} length={post.video.length} title={post.video.title[lang]} />
+                  <figcaption>{post.video.title[lang]}</figcaption>
+                </figure>
+                <div dangerouslySetInnerHTML={{ __html: html.slice(introEnd) }} />
+              </div>
+            ) : (
+              <div className="post-body" dangerouslySetInnerHTML={{ __html: html }} />
+            )}
             <aside className="post-side">
               <nav aria-label={tr("In this article")}>
                 <p style={SIDE_TITLE}>{tr("In this article")}</p>

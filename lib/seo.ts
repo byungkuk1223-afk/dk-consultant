@@ -104,6 +104,7 @@ export const organizationLd = {
   email: "dkc_info@dk-consultant.com",
   telephone: "+82-31-603-4845",
   faxNumber: "+82-31-603-0079",
+  sameAs: ["https://www.youtube.com/@DK_Consultants_DKC"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "#303, Gana Plaza, 10-7, Hwangsaeul-ro 258beon-gil, Bundang-gu",

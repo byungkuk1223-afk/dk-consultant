@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AboutHero from "@/components/AboutHero";
 import GlobalFootprint from "@/components/GlobalFootprint";
+import { IntroVideo } from "@/components/VideoEmbed";
 import { projects } from "@/data/projects";
 import { TEAM_PROJECTS } from "@/data/teamProjects";
 import { useI18n } from "@/lib/i18n";
@@ -48,7 +49,7 @@ export default function AboutPage() {
 
         {/* About */}
         <section>
-          <div className="rg" style={{ ...WRAP, display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.5fr)", gap: 56 }}>
+          <div className="rg" style={{ ...WRAP, paddingBottom: 40, display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.5fr)", gap: 56 }}>
             <div>
               <p style={EYEBROW}>{tr("ABOUT DK CONSULTANTS")}</p>
               <h2 style={H2}>{tr("Owner-side engineering management and advisory for power and carbon capture projects.")}</h2>
@@ -62,6 +63,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+          <div style={{ ...WRAP, paddingTop: 0 }}><IntroVideo /></div>
         </section>
 
         {/* Engineering capability */}
