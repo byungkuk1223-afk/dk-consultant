@@ -46,7 +46,7 @@ export function HomeHero() {
         <h1 style={{ fontSize: "clamp(32px, 4.4vw, 56px)", fontWeight: 400, fontFamily: SERIF, lineHeight: 1.18, margin: "0 0 26px", maxWidth: 900 }}>
           {tr("On the owner's side, from the first study to the day the plant runs.")}</h1>
         <p style={{ fontSize: "clamp(16px, 1.4vw, 18px)", fontFamily: F, fontWeight: 300, color: "rgba(255,255,255,0.92)", lineHeight: 1.75, maxWidth: 720, marginBottom: 36 }}>
-          {tr("A large energy project is shaped by a handful of early decisions: the design basis, how risk is shared across the contracts, and how the financing is structured. DK Consultants brings engineers, commercial advisors, and financiers to the owner's side of the table, so that those decisions are taken together, on the same numbers, and taken once.")}</p>
+          {tr("A large energy project is shaped by a handful of early decisions: the design basis, how risk is shared across the contracts, and how the financing is structured. DK Consultants (DKC) brings engineers, commercial advisors, and financiers to the owner's side of the table, so that those decisions are taken together, on the same numbers, and taken once.")}</p>
         <div className="rstack" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
           <Link href={lnk("/services")} style={{ background: "#fff", color: NAVY, padding: "15px 30px", fontSize: 12.5, letterSpacing: 1.6, fontWeight: 700, fontFamily: F, textAlign: "center" }}>{tr("OUR SERVICES")}</Link>
           <Link href={lnk("/projects")} style={{ border: "1px solid rgba(255,255,255,0.75)", color: "#fff", padding: "15px 30px", fontSize: 12.5, letterSpacing: 1.6, fontWeight: 700, fontFamily: F, textAlign: "center" }}>{tr("SELECTED PROJECTS")}</Link>
