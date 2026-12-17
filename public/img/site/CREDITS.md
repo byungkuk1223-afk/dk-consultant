@@ -36,7 +36,7 @@ Files named dkc-*.jpg are DKC's own photos (see the table at the end).
 
 | File | Source | Used on |
 |---|---|---|
-| video-dkc-intro.jpg | Thumbnail of DKC's introduction video (YouTube C30Tx91vbMs) | Home, /about |
+| video-dkc-intro.jpg | Thumbnail of DKC's introduction video (YouTube C30Tx91vbMs) | /about |
 | video-battery-australia.jpg | Thumbnail of DKC's video on Australian batteries (YouTube TSxhCPid9hI) | Insights: behind-the-meter battery |
 | battery-behind-the-meter.jpg | Frame of the same video, text removed | Insights: behind-the-meter battery (card, hero, link preview) |
 

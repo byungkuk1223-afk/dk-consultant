@@ -11,7 +11,7 @@ export interface Video {
   length: string; // m:ss
 }
 
-/** Company introduction, on the home page and on /about. */
+/** Company introduction, on /about. */
 const INTRO = { id: "C30Tx91vbMs", image: "/img/site/video-dkc-intro.jpg", length: "1:30" };
 
 export default function VideoEmbed({ id, image, title, length }: Video) {

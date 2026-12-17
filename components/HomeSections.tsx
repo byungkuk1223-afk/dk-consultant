@@ -6,7 +6,6 @@ import { IMG, projectImg } from "@/data/images";
 import { SERVICES, MARKET_PAGES } from "@/data/site";
 import { projects } from "@/data/projects";
 import { caseStudies } from "@/data/projectProfiles";
-import { IntroVideo } from "@/components/VideoEmbed";
 import { useI18n } from "@/lib/i18n";
 
 const F = "'Lato', 'Noto Sans KR', sans-serif";
@@ -61,7 +60,7 @@ export function WhoWeAre() {
   const { lnk, tr } = useI18n();
   return (
     <section>
-      <div className="rg" style={{ ...WRAP, paddingBottom: 48, display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.25fr)", gap: 64, alignItems: "start" }}>
+      <div className="rg" style={{ ...WRAP, display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1.25fr)", gap: 64, alignItems: "start" }}>
         <div>
           <p style={EYEBROW}>{tr("WHO WE ARE")}</p>
           <h2 style={H2}>{tr("An advisor for projects that have to be built and financed at the same time.")}</h2>
@@ -76,7 +75,6 @@ export function WhoWeAre() {
           <Link href={lnk("/people")} style={MORE}>{tr("Our people →")}</Link>
         </div>
       </div>
-      <div style={{ ...WRAP, paddingTop: 0 }}><IntroVideo /></div>
     </section>
   );
 }
