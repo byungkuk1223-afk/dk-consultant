@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "image": "/img/site/dkc-bc-site-walk.jpg",
+  "services": ["engineering", "development"],
+  "title": {
+    "en": "Owner's Engineer vs Independent Engineer: What Is the Difference?",
+    "ko": "Owner's Engineer와 Independent Engineer의 차이"
+  },
+  "description": {
+    "en": "The Owner's Engineer works for the project owner, the Independent Engineer for the lenders. What each does, when to appoint them, and why one firm should not be both.",
+    "ko": "Owner's Engineer(OE)는 사업주를, Independent Engineer(IE)는 대주단을 위해 일합니다. 역할과 선임 시점, 한 회사가 겸하면 안 되는 이유를 설명합니다."
+  }
+}

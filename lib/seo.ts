@@ -8,11 +8,13 @@ import { marketBySlug, serviceBySlug } from "@/data/site";
 import { projects } from "@/data/projects";
 import { profileFor } from "@/data/projectProfiles";
 import { teamProjectBySlug } from "@/data/teamProjects";
+import { postBySlug, type Post } from "@/lib/posts";
 
 const BRAND: Record<Lang, string> = { en: "DK Consultants (DKC)", ko: "디케이컨설턴츠(DKC)" };
 const OG_IMAGE = { url: `${SITE_URL}/img/site/og-dkc.jpg`, width: 1200, height: 630, alt: "DK Consultants (DKC): Energy & Infrastructure Advisory" };
 
-const tr = (s: string, lang: Lang) => (lang === "ko" ? (KO[s] ?? s) : s);
+/** Korean text for server components (client components use useI18n). */
+export const tr = (s: string, lang: Lang) => (lang === "ko" ? (KO[s] ?? s) : s);
 
 /** Absolute address of a page (given by its English path) in both languages. */
 export const langUrls = (path: string) => ({ en: `${SITE_URL}${path}`, ko: `${SITE_URL}${switchPath(path, "ko")}` });
@@ -71,6 +73,18 @@ export function teamMeta(slug: string, lang: Lang): Metadata {
   return t ? pageMeta(`/team-experience/${slug}`, lang, tr(t.title, lang), tr(t.short, lang)) : {};
 }
 
+export function postMeta(slug: string, lang: Lang): Metadata {
+  const p = postBySlug(slug);
+  if (!p) return {};
+  const m = pageMeta(`/insights/${slug}`, lang, p.title[lang], p.description[lang]);
+  const images = [{ url: SITE_URL + p.image, alt: p.title[lang] }];
+  return {
+    ...m,
+    openGraph: { ...m.openGraph, type: "article", publishedTime: p.date, modifiedTime: p.updated ?? p.date, images },
+    twitter: { ...m.twitter, images: [images[0].url] },
+  };
+}
+
 // Structured data (schema.org)
 const ORG_ID = `${SITE_URL}/#organization`;
 
@@ -106,3 +120,32 @@ export const websiteLd = {
   inLanguage: ["en", "ko"],
   publisher: { "@id": ORG_ID },
 };
+
+/** Article and its place in the site (Home > Insights > article). */
+export function postLd(p: Post, lang: Lang) {
+  const url = langUrls(`/insights/${p.slug}`)[lang];
+  const org = { "@type": "Organization", "@id": ORG_ID, name: "DK Consultants", url: `${SITE_URL}/` };
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      mainEntityOfPage: url,
+      headline: p.title[lang],
+      description: p.description[lang],
+      image: SITE_URL + p.image,
+      datePublished: p.date,
+      dateModified: p.updated ?? p.date,
+      inLanguage: lang,
+      author: org,
+      publisher: org,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [["Home", "/"], ["Insights", "/insights"], [p.title[lang], `/insights/${p.slug}`]].map(([name, path], i) => ({
+        "@type": "ListItem", position: i + 1, name: tr(name, lang), item: langUrls(path)[lang],
+      })),
+    },
+  ];
+}

@@ -46,6 +46,10 @@ export const SEO_PAGES: Record<string, { en: Text; ko: Text }> = {
     en: { title: "Clients", description: "Public financiers, energy companies, and contractors that have engaged DKC for an independent technical, commercial, and financial view." },
     ko: { title: "고객", description: "독립적인 기술·사업·금융 검토를 위해 DKC와 함께한 공공 금융기관, 에너지 기업, 건설사를 소개합니다." },
   },
+  "/insights": {
+    en: { title: "Insights", description: "Practical articles from DKC on power plant feasibility studies, EPC contracts, owner's engineering, and project finance, written for owners and lenders." },
+    ko: { title: "인사이트", description: "발전소 타당성조사, EPC 계약, 사업주 엔지니어링 관리, 프로젝트 파이낸스를 사업주와 금융기관의 눈높이에서 풀어 쓴 DKC의 실무 글입니다." },
+  },
   "/career": {
     en: { title: "Careers", description: "Careers at DKC for engineers and advisors who want to see power and carbon capture projects through on the owner's side." },
     ko: { title: "채용", description: "사업주 편에서 발전·탄소포집 프로젝트를 끝까지 함께할 엔지니어와 자문 인력을 위한 DKC 채용 안내입니다." },

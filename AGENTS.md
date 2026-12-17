@@ -28,6 +28,10 @@ Whenever you add or change any displayed English text (data files, page/componen
    for example `about`). Add the English and Korean title and description to `data/seo.ts`; this also adds the
    page to `sitemap.xml`.
 
+6. Insights articles are the exception: their text is not in `i18n/ko`. Each article is a folder in `content/insights`
+   with `post.json`, `en.md`, and `ko.md`, rendered on the server (`lib/posts.ts`, `components/insights`).
+   See `content/insights/README.md`. Change both language files together.
+
 # SEO rules
 
 - All absolute addresses come from `SITE_URL` (`lib/siteUrl.ts`). Never write the domain anywhere else.

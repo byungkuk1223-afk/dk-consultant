@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import GlobalFootprint from "@/components/GlobalFootprint";
 import { HomeHero, WhoWeAre, ServicesGrid, MarketsGrid, FeaturedProjects, ClientStrip, CareersContact } from "@/components/HomeSections";
 
-export default function Home() {
+/** insights: the latest articles, rendered on the server by page.tsx. */
+export default function Home({ insights }: { insights?: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 120);
@@ -24,6 +25,7 @@ export default function Home() {
         <GlobalFootprint background="#f6f8fb" />
         <FeaturedProjects />
         <ClientStrip />
+        {insights}
         <CareersContact />
       </main>
       <Footer />

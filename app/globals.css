@@ -168,3 +168,37 @@ body {
 
 /* Korean pages: Hangul falls back from Lato / Libre Baskerville to Noto Sans KR / Noto Serif KR (loaded in app/ko/layout.tsx). */
 :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ── Insights articles (components/insights, text from content/insights) ── */
+.post-grid { max-width: 1200px; margin: 0 auto; padding: 56px 24px 72px; display: grid; grid-template-columns: minmax(0, 740px) 280px; justify-content: space-between; gap: 56px; align-items: start; }
+.post-side { position: sticky; top: 100px; display: grid; gap: 32px; font-family: 'Lato', 'Noto Sans KR', sans-serif; font-size: 14px; line-height: 21px; }
+.post-side ol, .post-side ul { list-style: none; border-top: 1px solid #d5dce5; }
+.post-side li { border-bottom: 1px solid #e5e9ef; }
+.post-side li a { display: block; padding: 9px 0; color: #47525f; }
+.post-side li a:hover { color: #416ab3; }
+.post-body { font-family: 'Lato', 'Noto Sans KR', sans-serif; font-size: 17px; line-height: 1.8; color: #333d48; }
+.post-body > :first-child { margin-top: 0; }
+.post-body p, .post-body ul, .post-body ol { margin: 0 0 18px; }
+.post-body h2 { font-family: 'Libre Baskerville', 'Noto Serif KR', Georgia, serif; font-size: 25px; line-height: 1.45; font-weight: 400; color: #0b2545; margin: 48px 0 16px; scroll-margin-top: 90px; }
+.post-body h3 { font-size: 18px; line-height: 1.5; font-weight: 700; color: #0b2545; margin: 30px 0 10px; }
+.post-body ul, .post-body ol { padding-left: 22px; }
+.post-body ul { list-style: disc; }
+.post-body ol { list-style: decimal; }
+.post-body li { margin-bottom: 8px; }
+.post-body li::marker { color: #416ab3; }
+.post-body a { color: #355a9c; text-decoration: underline; text-underline-offset: 3px; }
+.post-body strong { color: #0b2545; }
+:lang(ko) .post-body em { font-style: normal; color: #5d6874; }
+.post-body img { max-width: 100%; height: auto; }
+.post-body blockquote { margin: 0 0 18px; padding: 16px 20px; background: #f4f7fb; }
+.post-body blockquote > :last-child { margin-bottom: 0; }
+.post-body .rscroll { margin: 8px 0 24px; }
+.post-body table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.post-body th { background: #0b2545; color: #fff; text-align: left; padding: 11px 14px; }
+.post-body td { border-bottom: 1px solid #dfe4ea; padding: 11px 14px; vertical-align: top; }
+@media (max-width: 1000px) {
+  .post-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 36px; }
+  .post-side { position: static; }
+  .post-body { font-size: 16px; }
+  .post-body h2 { font-size: 22px; }
+}

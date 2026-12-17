@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "image": "/img/site/dkc-alberta-substation.jpg",
+  "services": ["development", "financial"],
+  "title": {
+    "en": "What Lenders Check in a Power Plant Feasibility Study",
+    "ko": "발전소 타당성조사에서 금융기관이 확인하는 8가지"
+  },
+  "description": {
+    "en": "Eight things lenders test in a power plant feasibility study, the gaps that most often send a study back, and a checklist to run before you submit it.",
+    "ko": "금융기관이 발전소 타당성조사 보고서에서 확인하는 8가지 항목과 자주 지적되는 문제, 제출 전 점검표를 정리했습니다."
+  }
+}

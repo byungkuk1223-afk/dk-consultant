@@ -70,6 +70,7 @@ const MENU = [
                   { label: "Our People", href: "/people" },
                 ],
               },
+              { label: "INSIGHTS", href: "/insights", sub: [] },
               { label: "CAREERS", href: "/career", sub: [] },
             ];
 
@@ -117,7 +118,7 @@ export default function Header({ scrolled, solid }: HeaderProps) {
               listStyle: "none",
               margin: 0,
               padding: 0,
-              gap: 48,
+              gap: "clamp(24px, 3.2vw, 48px)",
               alignItems: "center",
             }}
           >

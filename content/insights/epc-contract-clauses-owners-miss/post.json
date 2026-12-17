@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "image": "/img/site/dkc-alberta-industrial.jpg",
+  "services": ["commercial", "engineering"],
+  "title": {
+    "en": "Seven EPC Contract Clauses That Owners Often Miss",
+    "ko": "EPC 계약에서 사업주가 놓치기 쉬운 조항 7가지"
+  },
+  "description": {
+    "en": "Price and completion date get the attention in an EPC negotiation. These seven clauses, from battery limits to notice periods, decide what the owner pays later.",
+    "ko": "EPC 협상에서는 가격과 준공일에 관심이 쏠립니다. 공급 범위 경계부터 통지 기한까지, 나중에 사업주의 부담을 좌우하는 조항 7가지를 짚어 봅니다."
+  }
+}

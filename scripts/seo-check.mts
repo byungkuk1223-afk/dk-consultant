@@ -57,7 +57,7 @@ for (const [path, status, to] of OLD) {
   console.log(`| ${path} | ${r.status} | ${to ? loc : "—"} | ${final} |`);
 }
 
-for (const p of ["/nonexistent", "/ko/nonexistent", "/projects/9999", "/ko/projects/9999", "/markets/zzz", "/services/zzz", "/team-experience/zzz"]) {
+for (const p of ["/nonexistent", "/ko/nonexistent", "/projects/9999", "/ko/projects/9999", "/markets/zzz", "/services/zzz", "/team-experience/zzz", "/insights/zzz", "/ko/insights/zzz"]) {
   const r = await get(p);
   const html = await r.text();
   if (r.status !== 404) fail(`${p}: expected 404, got ${r.status}`);
@@ -111,7 +111,22 @@ for (const loc of locs) {
     if ((html.match(/<h1/g) ?? []).length !== 1) fail(`${path}: ${(html.match(/<h1/g) ?? []).length} h1 elements`);
     const types = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1])["@type"]);
     if (!types.includes("Organization") || (bare === "" && !types.includes("WebSite"))) fail(`${path}: structured data missing`);
+    if (bare.startsWith("/insights/")) {
+      for (const t of ["BlogPosting", "BreadcrumbList"]) if (!types.includes(t)) fail(`${path}: ${t} missing`);
+      const body = html.split('class="post-body"')[1]?.split("<aside")[0] ?? "";
+      if (!body.includes("<h2")) fail(`${path}: article text is not in the HTML`);
+      for (const [, href] of body.matchAll(/<a href="(\/[^"]*)"/g)) {
+        if (ko && !href.startsWith("/ko")) fail(`${path}: links to an English page: ${href}`);
+        if ((await get(href)).status !== 200) fail(`${path}: broken link ${href}`);
+      }
+    }
   }
+}
+for (const dir of ["/insights/", "/ko/insights/"]) {
+  const r = await get(`${dir}rss.xml`);
+  const links = [...(await r.text()).matchAll(/<item>.*?<link>([^<]+)<\/link>/gs)].map((m) => m[1]);
+  if (r.status !== 200 || !r.headers.get("content-type")?.includes("rss")) fail(`${dir}rss.xml: ${r.status} ${r.headers.get("content-type")}`);
+  if (links.length !== locs.filter((l) => new URL(l).pathname.startsWith(dir)).length || links.some((l) => !locs.includes(l))) fail(`${dir}rss.xml: articles differ from sitemap.xml`);
 }
 console.log(`\nsitemap.xml: ${locs.length} pages on ${site}; ${titles.size} different titles, ${descriptions.size} different descriptions`);
 if (fails.length) { console.error(`\n${fails.length} problem(s):\n  ${fails.join("\n  ")}`); process.exit(1); }

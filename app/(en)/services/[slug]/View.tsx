@@ -18,7 +18,8 @@ const SECTION: Record<ServiceSlug, () => React.ReactElement> = {
   development: DevelopmentSection,
 };
 
-export default function ServicePage() {
+/** insights: articles about this service, rendered on the server by page.tsx. */
+export default function ServicePage({ insights }: { insights?: React.ReactNode }) {
   const { lnk, tr } = useI18n();
   const { slug } = useParams();
   const [scrolled, setScrolled] = useState(false);
@@ -87,6 +88,8 @@ export default function ServicePage() {
           )}
         </div>
       </section>
+
+      {insights}
 
       <section style={{ background: "#0b2545" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "44px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, flexWrap: "wrap" }}>

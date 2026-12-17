@@ -40,7 +40,7 @@ canonical, hreflang, sitemap.xml, robots.txt, Open Graph, JSON-LD는 모두 `SIT
    **iframe이 남아 있는 동안에는 하지 않는다.** 두 주소가 서로를 불러올 수 있다.
 
 ### 전환 후
-- [ ] Google Search Console과 네이버 서치어드바이저에 `sitemap.xml`을 제출한다.
+- [ ] Google Search Console과 네이버 서치어드바이저에 `sitemap.xml`을 제출한다. 네이버에는 RSS(`/ko/insights/rss.xml`)도 제출한다.
 - [ ] 주요 옛 주소를 Search Console의 URL 검사로 확인한다.
 - [ ] 2~4주 동안 색인 생성 보고서에서 404와 리디렉션 현황을 확인한다.
 - [ ] 기존 호스팅은 메일 등 다른 서비스가 쓰지 않는지 확인한 뒤 해지한다.
