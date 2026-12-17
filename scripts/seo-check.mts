@@ -99,7 +99,8 @@ for (const loc of locs) {
     const html = await r.text();
     const head = html.slice(0, html.indexOf("</head>"));
     if (r.status !== 200) { fail(`${path}: ${r.status}`); continue; }
-    if (r.headers.get("x-frame-options") || /frame-ancestors/.test(r.headers.get("content-security-policy") ?? "")) fail(`${path}: blocks iframes`);
+    if (r.headers.get("x-frame-options") !== "SAMEORIGIN") fail(`${path}: security headers missing`);
+    if (r.headers.get("x-robots-tag")) fail(`${path}: X-Robots-Tag sent`);
     if (/<meta name="robots"[^>]*noindex/.test(html)) fail(`${path}: noindex`);
     if (!html.includes(`<html lang="${ko ? "ko" : "en"}"`)) fail(`${path}: wrong html lang`);
     const title = attr(head, /<title>([^<]*)<\/title>/);

@@ -35,8 +35,10 @@ Whenever you add or change any displayed English text (data files, page/componen
 # SEO rules
 
 - All absolute addresses come from `SITE_URL` (`lib/siteUrl.ts`). Never write the domain anywhere else.
-- Never add a redirect to the official domain, `X-Frame-Options`, or CSP `frame-ancestors` while the official domain
-  still shows this site in an iframe. See `docs/seo-domain-migration.md`.
+- The official domain is served by Vercel directly (since 2026-12). Production `*.vercel.app` page requests redirect to
+  `SITE_URL` in `proxy.ts`; do not also add a domain redirect in the Vercel dashboard, or the Search Console file
+  (`public/google11a8332c5e8bf2fd.html`) and the IndexNow key file stop being reachable on vercel.app.
+- Security headers are in `next.config.ts`. Do not add a full Content-Security-Policy without testing every page.
 - Old PHP addresses: `lib/legacyRedirects.ts`. Redirect only to a matching page; everything else stays a 404.
 - After changing routes, redirects, or metadata: `npm run build && npm start`, then
   `npm run seo:check -- http://localhost:3000`.
