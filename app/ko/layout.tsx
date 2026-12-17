@@ -1,4 +1,5 @@
 import "../globals.css";
+import CookieConsent from "@/components/CookieConsent";
 import JsonLd from "@/components/JsonLd";
 import KoProvider from "@/components/KoProvider";
 import { organizationLd } from "@/lib/seo";
@@ -15,7 +16,7 @@ export default function KoRootLayout({ children }: { children: React.ReactNode }
       </head>
       <body>
         <JsonLd data={organizationLd} />
-        <KoProvider>{children}</KoProvider>
+        <KoProvider>{children}<CookieConsent /></KoProvider>
       </body>
     </html>
   );

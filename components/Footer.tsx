@@ -1,6 +1,9 @@
 "use client";
 
-import { useI18n } from "@/lib/i18n";// Site footer: address, link columns, and a bottom row with copyright and the privacy policy link.
+import { useI18n } from "@/lib/i18n";
+import { CookieSettings } from "@/components/CookieConsent";
+
+// Site footer: address, link columns, and a bottom row with copyright and the privacy policy link.
 const F = "'Lato', 'Noto Sans KR', sans-serif";
 const COLS = [
   { t: "Markets", l: [["Power Generation", "/markets/power-generation"], ["Carbon Capture & Low-Carbon Fuels", "/markets/carbon-capture"], ["Environmental Infrastructure", "/markets/environmental-infrastructure"], ["Industrial & Infrastructure", "/markets/industrial-infrastructure"]] },
@@ -34,6 +37,7 @@ export default function Footer() {
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "18px 24px", display: "flex", flexWrap: "wrap", gap: 18, fontSize: 12, color: "#7d8591" }}>
           <span>© {new Date().getFullYear()} {tr("DK Consultants Co., Ltd. All rights reserved.")}</span>
           <a href={lnk("/privacy")} className="ft-link">{tr("Privacy Policy")}</a>
+          <CookieSettings />
         </div>
       </div>
     </footer>

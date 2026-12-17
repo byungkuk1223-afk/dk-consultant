@@ -1,4 +1,5 @@
 import "../globals.css";
+import CookieConsent from "@/components/CookieConsent";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd } from "@/lib/seo";
 
@@ -19,6 +20,7 @@ export default function RootLayout({
       <body>
         <JsonLd data={organizationLd} />
         {children}
+        <CookieConsent />
       </body>
     </html>
   );

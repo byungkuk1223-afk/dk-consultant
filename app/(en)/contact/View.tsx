@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { IMG } from "@/data/images";
 import PageHero from "@/components/PageHero";
 import { useI18n } from "@/lib/i18n";
+import { trackInquiry } from "@/lib/googleTag";
 
 const F = "'Lato', 'Noto Sans KR', sans-serif";
 const SERIF = "'Libre Baskerville', 'Noto Serif KR', Georgia, serif";
@@ -64,6 +65,7 @@ export default function ContactPage() {
       .catch(() => "Sending failed. Please try again.");
     if (error === null) {
       setStatus("success");
+      trackInquiry();
       setForm(EMPTY);
       setAgreed(false);
     } else {

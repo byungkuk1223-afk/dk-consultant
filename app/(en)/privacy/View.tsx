@@ -8,13 +8,13 @@ import { useI18n } from "@/lib/i18n";
 
 // Privacy policy (Personal Information Protection Act of Korea, Article 30).
 // Items marked for confirmation in 홈페이지_확인필요사항.md must be checked by DKC before relying on this text.
-const EFFECTIVE = "21 November 2026";
+const EFFECTIVE = "17 December 2026";
 
 const SECTIONS: { t: string; p: (string | string[])[] }[] = [
   {
     t: "1. Purpose of processing",
     p: [
-      "DK Consultants Co., Ltd. (the \"Company\") processes personal information only to receive and answer inquiries sent through this website, and to identify and contact the person making the inquiry. Personal information is not used for any other purpose. If the purpose changes, the Company will obtain separate consent where the law requires it.",
+      "DK Consultants Co., Ltd. (the \"Company\") processes personal information to receive and answer inquiries sent through this website, and to identify and contact the person making the inquiry. With the visitor's consent, it also measures visits to this website and the results of its advertising (section 9). Personal information is not used for any other purpose. If the purpose changes, the Company will obtain separate consent where the law requires it.",
     ],
   },
   {
@@ -45,6 +45,7 @@ const SECTIONS: { t: string; p: (string | string[])[] }[] = [
         "Resend (Plus Five Five, Inc., United States) — e-mail delivery of inquiries to the Company. Items: all contact-form fields. Retention: in accordance with the provider's data retention policy, after which the delivery record is deleted.",
       ],
       "Anyone who does not wish their information to be transferred overseas may contact the Company by e-mail or telephone instead of using the contact form.",
+      "If you accept measurement cookies, information about your visit is also transferred to Google LLC (United States). Section 9 gives the details.",
     ],
   },
   {
@@ -70,9 +71,18 @@ const SECTIONS: { t: string; p: (string | string[])[] }[] = [
     ],
   },
   {
-    t: "9. Cookies",
+    t: "9. Cookies and visit measurement",
     p: [
-      "This website does not use cookies or similar technologies to collect or track personal information, and does not use advertising or analytics trackers.",
+      "This website uses a cookie named \"lang\" to remember the language you choose. It does not identify you. Your answer to the cookie notice is saved in your browser.",
+      "Only if you select \"Accept\" in the cookie notice, this website loads the Google tag (Google Analytics and Google Ads), which uses cookies as follows.",
+      [
+        "Purpose: to count visits and to see which of the Company's advertisements lead to inquiries. The information is not used to show you personalized advertisements.",
+        "Items: pages viewed, time of visit, browser and device information, approximate location based on the IP address, cookie identifiers, the advertisement clicked, and whether an inquiry was sent. What you write in the contact form is not sent to Google.",
+        "Recipient: Google LLC (United States, policies.google.com/privacy). The information is transferred over the network while you use this website.",
+        "Retention: cookies starting with \"_ga\" stay in your browser for up to two years and those starting with \"_gcl\" for up to 90 days. Information held by Google is kept for the period set in the Company's Google account and Google's own policies.",
+      ],
+      "You may decline, and every part of this website will still work. You can change your choice at any time with \"Cookie settings\" at the bottom of each page, or delete the cookies in your browser.",
+      "The contact page shows a Google map. When the map loads, Google receives your IP address and browser information.",
     ],
   },
   {
