@@ -79,7 +79,7 @@ const SECTIONS: { t: string; p: (string | string[])[] }[] = [
         "Videos (YouTube): until you press play, only a still image stored on this website is shown and no connection is made to YouTube. When you press play, the YouTube player is loaded and may store cookies or similar data on your device. If you do not want this, please do not play the video.",
         "Map (Google Maps): the map on the Contact page is loaded when that page is opened and may store cookies on your device.",
         "Fonts (Google Fonts): the fonts are loaded from Google's servers on every page.",
-        "Visit statistics (Google Analytics): on every page, Google Analytics stores cookies on your device and records the pages you open, the site you came from, your approximate location (country and city), and your browser and device. The Company sees this only as statistics and does not use it to identify you. Google keeps these records for up to 14 months.",
+        "Visit statistics (Google Analytics): on every page, Google Analytics stores cookies on your device and records the pages you open, the site you came from, your approximate location (country and city), and your browser and device. The Company sees this only as statistics and does not use it to identify you. Google keeps these records for 2 months.",
       ],
       "Google handles this information under its own privacy policy (policies.google.com/privacy). You can block or delete cookies in your browser settings, and you can stop Google Analytics with Google's browser add-on (tools.google.com/dlpage/gaoptout); the rest of this website works without them.",
     ],
