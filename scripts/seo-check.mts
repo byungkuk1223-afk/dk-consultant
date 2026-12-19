@@ -4,7 +4,15 @@
 const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const fails: string[] = [];
 const fail = (m: string) => fails.push(m);
-const get = (path: string, headers: Record<string, string> = {}) => fetch(base + path, { redirect: "manual", headers });
+// A live site gets one request every 400 ms and no pretended Googlebot: a fast run with a false crawler name made Vercel
+// answer every non-browser request with its security challenge (2026-12-19). A local server is checked at full speed.
+const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(base);
+const get = async (path: string, headers: Record<string, string> = {}) => {
+  if (!LOCAL) await new Promise((r) => setTimeout(r, 400));
+  const r = await fetch(base + path, { redirect: "manual", headers: { "user-agent": "dkc-seo-check", ...headers } });
+  if (r.headers.get("x-vercel-mitigated")) { console.error(`Stopped: ${base} answers with a security challenge (${r.status}). Wait and try later; do not rerun at once.`); process.exit(2); }
+  return r;
+};
 const locationOf = (r: Response) => { const l = r.headers.get("location"); if (!l) return ""; const u = new URL(l, base); if (u.origin !== new URL(base).origin) fail(`redirect leaves the host: ${l}`); return u.pathname + u.search; };
 
 // [old address, expected status, expected new address]
@@ -95,7 +103,7 @@ for (const loc of locs) {
   const ko = path === "/ko" || path.startsWith("/ko/");
   const bare = ko ? path.slice(3) : norm(path);
   {
-    const r = await get(path, { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" });
+    const r = await get(path);
     const html = await r.text();
     const head = html.slice(0, html.indexOf("</head>"));
     if (r.status !== 200) { fail(`${path}: ${r.status}`); continue; }
@@ -114,8 +122,10 @@ for (const loc of locs) {
     if ((html.match(/<h1/g) ?? []).length !== 1) fail(`${path}: ${(html.match(/<h1/g) ?? []).length} h1 elements`);
     const types = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1])["@type"]);
     if (!types.includes("Organization") || (bare === "" && !types.includes("WebSite"))) fail(`${path}: structured data missing`);
+    if (/^\/(services|markets|projects|team-experience)\/./.test(bare) && !types.includes("BreadcrumbList")) fail(`${path}: BreadcrumbList missing`);
     if (bare.startsWith("/insights/")) {
       for (const t of ["BlogPosting", "BreadcrumbList"]) if (!types.includes(t)) fail(`${path}: ${t} missing`);
+      if (title.length > 60 && title.includes(" | ")) fail(`${path}: title longer than 60 characters still carries the company name`);
       const body = html.split('class="post-body"')[1]?.split("<aside")[0] ?? "";
       if (!body.includes("<h2")) fail(`${path}: article text is not in the HTML`);
       for (const [, href] of body.matchAll(/<a href="(\/[^"]*)"/g)) {

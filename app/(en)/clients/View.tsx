@@ -33,7 +33,7 @@ function ClientCard({ c }: { c: Client }) {
     <div style={{ background: "#fff", border: "1px solid #e3e8ef", display: "flex", flexDirection: "column" }}>
       <div style={{ height: 96, display: "flex", alignItems: "center", padding: "0 22px", borderBottom: "1px solid #eef1f5" }}>
         {c.logo ? (
-          <img src={c.logo} alt={tr(c.name)} style={{ maxHeight: 64, maxWidth: "70%", objectFit: "contain" }} />
+          <img src={c.logo} alt={tr(c.name)} width={150} height={80} loading="lazy" decoding="async" style={{ maxHeight: 64, maxWidth: "70%", width: "auto", height: "auto", objectFit: "contain" }} />
         ) : (
           <p style={{ fontFamily: SERIF, fontSize: 18, color: NAVY, lineHeight: "24px" }}>{tr(c.name.replace(/ \(.*\)$/, ""))}</p>
         )}
@@ -134,7 +134,7 @@ export default function ClientsPage() {
             {OTHER_CLIENTS.map((c) => (
               <div key={c.name} style={{ background: "#fff", border: "1px solid #e3e8ef", padding: "16px 14px 14px", textAlign: "center" }}>
                 <div style={{ height: 64, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 10 }}>
-                  {c.logo && <img src={c.logo} alt={tr(c.name)} style={{ maxHeight: 54, maxWidth: "90%", objectFit: "contain" }} />}
+                  {c.logo && <img src={c.logo} alt={tr(c.name)} width={150} height={80} loading="lazy" decoding="async" style={{ maxHeight: 54, maxWidth: "90%", width: "auto", height: "auto", objectFit: "contain" }} />}
                 </div>
                 <p style={{ fontFamily: F, fontSize: 12.5, lineHeight: "17px", color: "#55606d" }}>{tr(c.name)}</p>
               </div>

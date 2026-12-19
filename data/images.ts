@@ -3,7 +3,7 @@
 import type { Project } from "./projects";
 import { marketOf } from "./projects";
 
-const S = (n: string) => `/img/site/${n}.jpg`;
+const S = (n: string) => `/img/site/${n}.webp`; // WebP copies are made by scripts/webp.mjs
 
 export const IMG = {
   homeHero: S("home-hero"),

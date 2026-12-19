@@ -64,6 +64,8 @@ export default function ContactPage() {
       .catch(() => "Sending failed. Please try again.");
     if (error === null) {
       setStatus("success");
+      // Google Analytics: one "generate_lead" event per sent inquiry. No form content is sent.
+      (window as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "generate_lead", { form_name: "contact", page_language: lang });
       setForm(EMPTY);
       setAgreed(false);
     } else {

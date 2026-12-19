@@ -28,9 +28,11 @@ function clip(s: string, lang: Lang) {
   return `${s.slice(0, s.lastIndexOf(" ", max)).replace(/[\s,;:.·–-]+$/, "")}…`;
 }
 
-function pageMeta(path: string, lang: Lang, title: string, description: string): Metadata {
+function pageMeta(path: string, lang: Lang, title: string, description: string, maxTitle = Infinity): Metadata {
   const urls = langUrls(path);
-  const full = path === "/" ? title : `${title} | ${BRAND[lang]}`;
+  // Search results cut a title at about 60 characters: a title that would be longer is shown without the company name.
+  const branded = `${title} | ${BRAND[lang]}`;
+  const full = path === "/" || branded.length > maxTitle ? title : branded;
   const desc = clip(description, lang);
   return {
     title: full,
@@ -78,7 +80,7 @@ export function teamMeta(slug: string, lang: Lang): Metadata {
 export function postMeta(slug: string, lang: Lang): Metadata {
   const p = postBySlug(slug);
   if (!p) return {};
-  const m = pageMeta(`/insights/${slug}`, lang, p.title[lang], p.description[lang]);
+  const m = pageMeta(`/insights/${slug}`, lang, p.title[lang], p.description[lang], 60);
   const images = [{ url: SITE_URL + p.image, alt: p.title[lang] }];
   return {
     ...m,
@@ -125,6 +127,24 @@ export const websiteLd = {
   inLanguage: ["en", "ko"],
   publisher: { "@id": ORG_ID },
 };
+
+const crumbs = (lang: Lang, items: [string, string][]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: langUrls(path)[lang] })),
+});
+
+/** Place of a detail page in the site (Home > section > page). Null for an address that does not exist. */
+export function detailLd(section: "services" | "markets" | "projects" | "team-experience", key: string, lang: Lang) {
+  const found: Record<typeof section, () => [string, string] | undefined> = {
+    services: () => { const s = serviceBySlug(key); return s && ["Services", s.title]; },
+    markets: () => { const m = marketBySlug(key); return m && ["Markets", m.name]; },
+    projects: () => { const p = projects.find((x) => String(x.id) === key); return p && ["Projects", p.title]; },
+    "team-experience": () => { const t = teamProjectBySlug(key); return t && ["Team Experience", t.title]; },
+  };
+  const hit = found[section]();
+  return hit ? crumbs(lang, [[tr("Home", lang), "/"], [tr(hit[0], lang), `/${section}`], [tr(hit[1], lang), `/${section}/${key}`]]) : null;
+}
 
 /** Article and its place in the site (Home > Insights > article). */
 export function postLd(p: Post, lang: Lang) {

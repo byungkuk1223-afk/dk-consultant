@@ -6,6 +6,8 @@ export default function PageHero({ title, subtitle, bg }: { title: string; subti
   // Title starts on the same left edge as the page body (1200px container with 24px gutters).
   return (
     <section className="page-hero" style={{ position: "relative", width: "100%", minHeight: 380, overflow: "hidden", display: "flex", alignItems: "center", background: "#0b2545" }}>
+      {/* The image is a CSS background, which the browser finds late: ask for it early. */}
+      <link rel="preload" as="image" href={bg} fetchPriority="high" />
       <div style={{ position: "absolute", inset: 0, backgroundImage: `url('${bg}')`, backgroundSize: "cover", backgroundPosition: "center 40%", filter: "brightness(0.45)" }} />
       <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 1200, margin: "0 auto", padding: "110px 24px 56px", color: "#fff" }}>
         <h1 style={{ fontFamily: "'Libre Baskerville', 'Noto Serif KR', Georgia, serif", fontSize: "clamp(30px, 4.2vw, 46px)", lineHeight: 1.2, fontWeight: 400, margin: "0 0 14px 0", letterSpacing: 0.5, maxWidth: 900 }}>

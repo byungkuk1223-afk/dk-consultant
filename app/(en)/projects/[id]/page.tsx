@@ -1,12 +1,15 @@
 import View from "./View";
 import { projects } from "@/data/projects";
-import { projectMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { projectMeta, detailLd } from "@/lib/seo";
 
 // Only the pages below exist; any other address returns a real 404.
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map((p) => ({ id: String(p.id) }));
 export const generateMetadata = async ({ params }: { params: Promise<{ id: string }> }) => projectMeta((await params).id, "en");
 
-export default function Page() {
-  return <View />;
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const ld = detailLd("projects", id, "en");
+  return <>{ld && <JsonLd data={ld} />}<View /></>;
 }

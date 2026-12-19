@@ -5,6 +5,7 @@ import Link from "next/link";
 import { IMG, projectImg } from "@/data/images";
 import { SERVICES, MARKET_PAGES } from "@/data/site";
 import { projects } from "@/data/projects";
+import { CLIENT_GROUPS, OTHER_CLIENTS } from "@/data/clients";
 import { caseStudies } from "@/data/projectProfiles";
 import { useI18n } from "@/lib/i18n";
 
@@ -21,6 +22,8 @@ const CLIENT_LOGOS = [
   "1_1", "1_2", "1_3", "1_4", "2_1", "2_2", "2_3", "2_4", "2_5", "2_6",
   "2_7", "3_1", "3_2", "3_3", "3_4", "3_5", "3_6", "4_1", "4_2", "4_3",
 ].map((k) => `/img/img_04_02_${k}.jpg`);
+// Logo file → organization name (data/clients.ts), used as the image's alt text.
+const CLIENT_NAME = new Map([...CLIENT_GROUPS.flatMap((g) => g.clients), ...OTHER_CLIENTS].filter((c) => c.logo).map((c) => [c.logo, c.name]));
 
 function Head({ eyebrow, title, more }: { eyebrow: string; title: string; more?: { href: string; label: string } }) {
   const { lnk, tr } = useI18n();
@@ -39,6 +42,7 @@ export function HomeHero() {
   const { lnk, tr } = useI18n();
   return (
     <section style={{ position: "relative", minHeight: "min(100vh, 860px)", display: "flex", alignItems: "flex-end", overflow: "hidden", background: NAVY }}>
+      <link rel="preload" as="image" href={IMG.homeHero} fetchPriority="high" />
       <div style={{ position: "absolute", inset: 0, background: `linear-gradient(100deg, rgba(11,37,69,0.88) 0%, rgba(11,37,69,0.62) 48%, rgba(11,37,69,0.2) 100%), url('${IMG.homeHero}') center/cover no-repeat` }} />
       <div style={{ position: "relative", width: "100%", maxWidth: 1200, margin: "0 auto", padding: "150px 24px 96px", color: "#fff" }}>
         <p style={{ fontSize: 12, letterSpacing: 3, fontFamily: F, fontWeight: 700, color: "rgba(255,255,255,0.8)", marginBottom: 20 }}>
@@ -149,6 +153,7 @@ export function FeaturedProjects() {
 }
 
 export function ClientStrip() {
+  const { tr } = useI18n();
   return (
     <section>
       <div style={{ ...WRAP, paddingBottom: 72 }}>
@@ -156,7 +161,7 @@ export function ClientStrip() {
         <div className="rg logo-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 12 }}>
           {CLIENT_LOGOS.map((src) => (
             <div key={src} style={{ border: "1px solid #edf0f4", height: 86, display: "flex", alignItems: "center", justifyContent: "center", background: "#fff" }}>
-              <img src={src} alt="" style={{ maxWidth: "80%", maxHeight: 62, objectFit: "contain" }} />
+              <img src={src} alt={tr(CLIENT_NAME.get(src) ?? "")} width={150} height={80} loading="lazy" decoding="async" style={{ maxWidth: "80%", maxHeight: 62, width: "auto", height: "auto", objectFit: "contain" }} />
             </div>
           ))}
         </div>

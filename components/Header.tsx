@@ -106,6 +106,8 @@ export default function Header({ scrolled, solid }: HeaderProps) {
           <img
             src="/logo-wordmark.png"
             alt={tr("DK Consultants")}
+            width={606}
+            height={81}
             style={{ height: 28, width: "auto", filter: "brightness(0) invert(1)" }}
           />
         </a>

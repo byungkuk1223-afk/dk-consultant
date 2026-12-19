@@ -21,7 +21,7 @@ export interface TeamProject {
   refs: { label: string; url: string }[];
 }
 
-const S = (n: string) => `/img/site/${n}.jpg`;
+const S = (n: string) => `/img/site/${n}.webp`;
 
 export const TEAM_PROJECTS: TeamProject[] = [
   {
