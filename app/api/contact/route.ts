@@ -5,8 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 // (default: the same account). Set in Vercel → Settings → Environment Variables (Production), then redeploy:
 //   SMTP_USER  mail address of the sending account      SMTP_PASS  its password
 //   SMTP_HOST  default smtps.hiworks.com                 SMTP_PORT  default 465 (SSL)
-// The function runs in Seoul so that the mail service sees a login from Korea, not from overseas.
-export const preferredRegion = "icn1";
+// Functions run in Seoul (vercel.json "regions") so that the mail service sees a login from Korea, not from overseas.
 export const maxDuration = 20;
 
 // name@domain.tld: an address without a dot after the @ (for example "name@gmailcom") is refused by the mail service as the reply address.
