@@ -50,6 +50,9 @@ export default function ContactPage() {
     if (!form.name || !form.email || !form.mobile || !form.title || !form.inquiry) {
       setErrorMsg("Please fill in all required fields."); return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
+      setErrorMsg("Please enter a valid e-mail address."); return;
+    }
     if (!agreed) {
       setErrorMsg("Please agree to the collection and use of your personal information."); return;
     }
