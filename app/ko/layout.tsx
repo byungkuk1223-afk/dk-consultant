@@ -1,4 +1,5 @@
 import "../globals.css";
+import GoogleTag from "@/components/GoogleTag";
 import JsonLd from "@/components/JsonLd";
 import KoProvider from "@/components/KoProvider";
 import { organizationLd } from "@/lib/seo";
@@ -16,6 +17,7 @@ export default function KoRootLayout({ children }: { children: React.ReactNode }
       <body>
         <JsonLd data={organizationLd} />
         <KoProvider>{children}</KoProvider>
+        <GoogleTag />
       </body>
     </html>
   );

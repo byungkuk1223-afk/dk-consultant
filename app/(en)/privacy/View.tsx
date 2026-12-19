@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 
 // Privacy policy (Personal Information Protection Act of Korea, Article 30).
 // Items marked for confirmation in 홈페이지_확인필요사항.md must be checked by DKC before relying on this text.
-const EFFECTIVE = "17 December 2026";
+const EFFECTIVE = "19 December 2026";
 
 const SECTIONS: { t: string; p: (string | string[])[] }[] = [
   {
@@ -72,15 +72,16 @@ const SECTIONS: { t: string; p: (string | string[])[] }[] = [
   {
     t: "9. Cookies and content from other services",
     p: [
-      "This website does not use cookies or similar technologies to collect or track personal information, and does not use advertising or analytics trackers.",
+      "This website uses Google Analytics to count visits and to see which pages are read. It does not use advertising trackers.",
       "If you choose a language with the EN | KO switch, a cookie remembers that choice for up to one year. It holds only the language and does not identify you.",
       "Some content on this website comes from services of Google LLC (United States). When it is loaded, your browser connects to Google, and Google receives information such as your IP address, your browser and device, and the address of this website.",
       [
         "Videos (YouTube): until you press play, only a still image stored on this website is shown and no connection is made to YouTube. When you press play, the YouTube player is loaded and may store cookies or similar data on your device. If you do not want this, please do not play the video.",
         "Map (Google Maps): the map on the Contact page is loaded when that page is opened and may store cookies on your device.",
         "Fonts (Google Fonts): the fonts are loaded from Google's servers on every page.",
+        "Visit statistics (Google Analytics): on every page, Google Analytics stores cookies on your device and records the pages you open, the site you came from, your approximate location (country and city), and your browser and device. The Company sees this only as statistics and does not use it to identify you. Google keeps these records for up to 14 months.",
       ],
-      "Google handles this information under its own privacy policy (policies.google.com/privacy). You can block or delete cookies in your browser settings; the rest of this website works without them.",
+      "Google handles this information under its own privacy policy (policies.google.com/privacy). You can block or delete cookies in your browser settings, and you can stop Google Analytics with Google's browser add-on (tools.google.com/dlpage/gaoptout); the rest of this website works without them.",
     ],
   },
   {

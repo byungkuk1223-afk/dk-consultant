@@ -62,6 +62,6 @@ DNS 웹 레코드를 백업한 값으로 되돌리고, `SITE_URL`을 삭제한 �
 | Googlebot / AdsBot 차단 | 없음 (robots.txt 전체 허용) |
 | UTM, gclid | 사이트 안의 모든 리다이렉트에서 유지 |
 | iframe 상태의 공식 도메인 | 광고 도착 페이지로 부적합. 바깥 페이지에 제목·본문이 없고, 주소의 `gclid`/UTM이 iframe 안으로 전달되지 않으며, 다른 도메인을 담은 프레임은 심사에서 거절될 수 있음 |
-| Google Analytics / Ads 태그 | 설치되어 있지 않음 |
+| Google Analytics / Ads 태그 | Google 태그 GTM-KPB3PL3Q (GA4 G-YKY2YD73LY) 2026-12-19 설치, `components/GoogleTag.tsx`. Ads 태그 없음 |
 
 집행 전: DNS 전환 → 개인정보처리방침의 쿠키·추적 항목 개정 → 태그 설치(동의 절차 포함) → 문의 완료를 전환으로 설정 순서를 권장합니다.

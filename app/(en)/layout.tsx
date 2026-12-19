@@ -1,4 +1,5 @@
 import "../globals.css";
+import GoogleTag from "@/components/GoogleTag";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd } from "@/lib/seo";
 
@@ -19,6 +20,7 @@ export default function RootLayout({
       <body>
         <JsonLd data={organizationLd} />
         {children}
+        <GoogleTag />
       </body>
     </html>
   );
