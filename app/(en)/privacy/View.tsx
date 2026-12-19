@@ -39,10 +39,9 @@ const SECTIONS: { t: string; p: (string | string[])[] }[] = [
   {
     t: "5. Outsourcing and processing outside Korea",
     p: [
-      "To operate this website and deliver inquiries, the Company uses the following service providers. Because their servers are located outside Korea, inquiry information is transferred overseas over the network at the moment an inquiry is submitted.",
+      "To operate this website and deliver inquiries, the Company uses the following service provider. Because it is located outside Korea, inquiry information is transferred overseas over the network at the moment an inquiry is submitted. The inquiry is then delivered by e-mail to the Company's own mail account.",
       [
         "Vercel Inc. (United States) — website hosting. Items: all contact-form fields, as transmitted. Retention: only as long as needed to deliver the request.",
-        "Resend (Plus Five Five, Inc., United States) — e-mail delivery of inquiries to the Company. Items: all contact-form fields. Retention: in accordance with the provider's data retention policy, after which the delivery record is deleted.",
       ],
       "Anyone who does not wish their information to be transferred overseas may contact the Company by e-mail or telephone instead of using the contact form.",
     ],

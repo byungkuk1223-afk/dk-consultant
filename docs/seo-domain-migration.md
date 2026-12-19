@@ -35,6 +35,7 @@
 |---|---|
 | Google 태그 | `GTM-KPB3PL3Q` (GA4 `G-YKY2YD73LY`), 2026-12-19 설치, `components/GoogleTag.tsx`. 운영 배포에서만 실행 |
 | 문의 전환 | 문의 폼 전송 성공 시 `generate_lead` 이벤트 (`app/(en)/contact/View.tsx`). 폼 내용은 보내지 않음 |
+| 문의 메일 | 회사 메일(하이웍스) SMTP로 발송, `app/api/contact/route.ts`. Vercel 환경변수 `SMTP_USER`, `SMTP_PASS` 필요. 함수는 서울(icn1)에서 실행 |
 | 개인정보처리방침 | 9항에 Google Analytics 사용을 명시(보관 2개월). GA 설정을 바꾸면 문구도 함께 고친다 |
 | 쿠키 동의 창 | 없음. EU 방문자 대상 광고·리마케팅을 시작하기 전에 도입 여부를 결정한다 |
 | Ads 태그 | 없음 |

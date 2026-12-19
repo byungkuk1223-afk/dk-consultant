@@ -1,5 +1,13 @@
-﻿import { Resend } from "resend";
+﻿import nodemailer from "nodemailer";
 import { NextRequest, NextResponse } from "next/server";
+
+// The inquiry is sent through the Company's own mail service (Hiworks) with the account in SMTP_USER, to CONTACT_TO
+// (default: the same account). Set in Vercel → Settings → Environment Variables (Production), then redeploy:
+//   SMTP_USER  mail address of the sending account      SMTP_PASS  its password
+//   SMTP_HOST  default smtps.hiworks.com                 SMTP_PORT  default 465 (SSL)
+// The function runs in Seoul so that the mail service sees a login from Korea, not from overseas.
+export const preferredRegion = "icn1";
+export const maxDuration = 20;
 
 // name@domain.tld: an address without a dot after the @ (for example "name@gmailcom") is refused by the mail service as the reply address.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -18,17 +26,24 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please enter a valid e-mail address." }, { status: 400 });
   }
 
-  // Without the key "new Resend()" throws, and the form only showed "Sending failed" with nothing in the answer (2026-12-19).
-  // The key is set in Vercel → Settings → Environment Variables (Production); a new value needs a new deployment.
-  if (!process.env.RESEND_API_KEY) {
-    console.error("contact form: RESEND_API_KEY is not set");
-    return NextResponse.json({ error: "Sending failed. Please try again.", code: "missing_api_key" }, { status: 500 });
+  const { SMTP_USER, SMTP_PASS } = process.env;
+  if (!SMTP_USER || !SMTP_PASS) {
+    console.error("contact form: SMTP_USER or SMTP_PASS is not set");
+    return NextResponse.json({ error: "Sending failed. Please try again.", code: "mail_not_configured" }, { status: 500 });
   }
-  const resend = new Resend(process.env.RESEND_API_KEY);
+  const port = Number(process.env.SMTP_PORT || 465);
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtps.hiworks.com",
+    port,
+    secure: port === 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
+    connectionTimeout: 10000,
+    socketTimeout: 15000,
+  });
 
-  const { error } = await resend.emails.send({
-    from: "DK Consultants Contact <onboarding@resend.dev>",
-    to: ["dkc_info@dk-consultant.com"],
+  const error = await transport.sendMail({
+    from: { name: "DK Consultants Website", address: SMTP_USER },
+    to: process.env.CONTACT_TO || SMTP_USER,
     replyTo: email,
     subject: `[문의] ${title.replace(/\s+/g, " ")}`,
     html: `
@@ -40,12 +55,12 @@ export async function POST(req: NextRequest) {
         <tr><td style="padding: 8px 0;" valign="top"><strong>내용</strong></td><td style="padding: 8px 0; line-height: 1.7;">${esc(inquiry).replace(/\n/g, "<br>")}</td></tr>
       </table>
     `,
-  });
+  }).then(() => null, (e: Error & { code?: string }) => e);
 
   if (error) {
     // The reason goes to the server log (Vercel → Logs) and, as a short code only, to the page.
-    console.error("contact form: mail not sent:", error);
-    return NextResponse.json({ error: "Sending failed. Please try again.", code: error.name }, { status: 500 });
+    console.error("contact form: mail not sent:", error.code, error.message);
+    return NextResponse.json({ error: "Sending failed. Please try again.", code: error.code ?? "send_failed" }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });

@@ -131,7 +131,7 @@ export default function ContactPage() {
                     <p><b>{tr("Purpose:")}</b> {tr("to receive and answer your inquiry.")}</p>
                     <p><b>{tr("Items:")}</b> {tr("name, e-mail, mobile number, inquiry title and content.")}</p>
                     <p><b>{tr("Retention:")}</b> {tr("five years from receipt, then destroyed.")}</p>
-                    <p><b>{tr("Overseas processing:")}</b> {tr("the form is delivered through Vercel Inc. and Resend (United States).")}</p>
+                    <p><b>{tr("Overseas processing:")}</b> {tr("the form is delivered through Vercel Inc. (United States).")}</p>
                     <p style={{ marginTop: 6 }}>{tr("You may refuse consent; in that case, please contact us by e-mail or telephone instead of this form.")}</p>
                     <p>{tr("Full details:")}{" "}<a href={lnk("/privacy")} style={{ color: "#416ab3", textDecoration: "underline" }}>{tr("Privacy Policy")}</a></p>
                   </div>
