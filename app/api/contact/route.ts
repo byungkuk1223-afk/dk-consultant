@@ -7,7 +7,6 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const esc = (v: unknown) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export async function POST(req: NextRequest) {
-  const resend = new Resend(process.env.RESEND_API_KEY);
   const body = await req.json().catch(() => ({}));
   const [name, email, mobile, title, inquiry] = ["name", "email", "mobile", "title", "inquiry"].map((k) => String(body?.[k] ?? "").trim());
 
@@ -18,6 +17,14 @@ export async function POST(req: NextRequest) {
   if (!EMAIL.test(email)) {
     return NextResponse.json({ error: "Please enter a valid e-mail address." }, { status: 400 });
   }
+
+  // Without the key "new Resend()" throws, and the form only showed "Sending failed" with nothing in the answer (2026-12-19).
+  // The key is set in Vercel → Settings → Environment Variables (Production); a new value needs a new deployment.
+  if (!process.env.RESEND_API_KEY) {
+    console.error("contact form: RESEND_API_KEY is not set");
+    return NextResponse.json({ error: "Sending failed. Please try again.", code: "missing_api_key" }, { status: 500 });
+  }
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
   const { error } = await resend.emails.send({
     from: "DK Consultants Contact <onboarding@resend.dev>",
