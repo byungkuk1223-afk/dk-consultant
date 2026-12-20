@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-20",
+  "image": "/img/site/dkc-alberta-co2-pipeline.jpg",
+  "services": ["development", "commercial", "financial"],
+  "video": {
+    "id": "hp3LgVx6epg",
+    "image": "/img/site/video-ccs.jpg",
+    "length": "0:58",
+    "title": {
+      "en": "Why we're pumping CO₂ back into the Earth: carbon capture and storage in one minute",
+      "ko": "CO₂를 다시 땅속에 넣는 이유: 1분으로 보는 탄소 포집·저장 (영어 영상)"
+    }
+  },
+  "title": {
+    "en": "How Carbon Capture and Storage Works, and What Makes a Project",
+    "ko": "CO₂를 땅에 묻는 CCS, 원리와 사업의 조건"
+  },
+  "description": {
+    "en": "Carbon capture and storage in three steps: capture, transport, store. Why cement and chemicals need it, how small it still is, and what an owner should settle first.",
+    "ko": "CCS(탄소 포집·저장)의 원리를 포집, 운송, 저장의 세 단계로 설명합니다. 시멘트와 화학 산업에 필요한 이유, 아직 작은 규모, 사업주가 먼저 확인할 점을 정리했습니다."
+  }
+}
