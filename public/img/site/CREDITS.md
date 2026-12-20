@@ -49,7 +49,8 @@ Originals: OneDrive DKC - 문서 (project travel folders); review copies in 알�
 | File | Subject | Used on |
 |---|---|---|
 | dkc-alberta-substation.jpg | Substation near the Alberta project site (Jul 2025 site visit, blue ammonia FS for KIND) | /projects/63 hero, home featured card, Insights: feasibility study |
-| dkc-alberta-co2-pipeline.jpg | CO₂ pipeline marker, Alberta, Jul 2025 (operator name and phone number blurred) | /projects/63 body figure, Insights: how CCS works |
+| dkc-alberta-co2-pipeline.jpg | CO₂ pipeline marker, Alberta, Jul 2025 (operator name and phone number blurred) | /projects/63 body figure |
+| dkc-alberta-heartland.jpg | Industrial plants beyond farmland and a pond, Alberta, 1 Jul 2025 (blue ammonia FS site visit) | Insights: how CCS works |
 | dkc-alberta-industrial.jpg | Industrial area near the Alberta project, Jul 2025 | Carbon Capture market hero and card, Insights: EPC contract clauses |
 | dkc-jujuy-site.jpg | Drone view of the Jujuy solar site, Argentina (KEITI FS site visit) | /projects/58, Insights list hero |
 | dkc-srilanka-site.jpg | Site visit, Sri Lanka Customs container inspection facility (KIND FS, Sep 2022) | /projects/44 |

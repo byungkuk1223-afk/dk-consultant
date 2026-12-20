@@ -14,7 +14,7 @@ Cement accounts for around 8% of global CO₂ emissions, according to the same s
 
 In the leading method for exhaust gas, the gas passes through a liquid, usually an amine solution, that binds the CO₂. The liquid is then heated in a second vessel, where it releases almost pure CO₂ and goes back to work.
 
-The heat is the catch. The [IPCC's special report on CCS](https://www.ipcc.ch/report/carbon-dioxide-capture-and-storage/) estimated that a power plant with CCS needs roughly 10–40% more energy than one of the same output without it. Capture is cheaper where the process already separates a concentrated CO₂ stream, as ammonia plants do when they make hydrogen from natural gas.
+The heat is the catch. The [IPCC's 2005 special report on CCS](https://www.ipcc.ch/report/carbon-dioxide-capture-and-storage/) estimated that a power plant with CCS would need roughly 10–40% more energy than one of the same output without it. Capture is cheaper where the process already separates a concentrated CO₂ stream, as ammonia plants do when they make hydrogen from natural gas.
 
 ### 2. Transport
 
@@ -22,7 +22,7 @@ The CO₂ is compressed for a pipeline or liquefied for a ship. Norway's Norther
 
 ### 3. Store
 
-Below about 800 metres, pressure makes CO₂ dense like a liquid, so far more fits into the same space. It is injected into porous rock, such as sandstone, under a layer of tight rock called the caprock. Four things then hold it in place, and the later ones take longer but hold it more firmly:
+At depths of around 800 metres or more, typical underground pressures and temperatures bring CO₂ to a dense, often supercritical state, so far more of it fits into the same volume of rock. The exact depth varies with local conditions. It is injected into porous rock, such as sandstone, under a layer of tight rock called the caprock. Four things then hold it in place, and the later ones take longer but hold it more firmly:
 
 - **Caprock:** the tight layer above stops it from rising.
 - **Pores:** some of it is trapped in tiny spaces in the rock.
@@ -52,11 +52,11 @@ For an owner, "fully booked" is the important part. The emitter and the storage 
 
 Operating capacity is less than 0.2% of a year's fossil emissions, and capacity is the most these plants can capture, not what they actually do. Adding everything under construction brings it to about 0.3%.
 
-Rock is not the main limit. The IPCC puts technical storage capacity at around 1,000 billion tonnes, more than is needed by 2100 to limit warming to 1.5°C, although not every region has suitable sites nearby. Building projects is the slow part.
+Rock is not the main limit. The IPCC puts technical storage capacity at around 1 trillion tonnes, more than is needed by 2100 to limit warming to 1.5°C, although not every region has suitable sites nearby. Building projects is the slow part.
 
 ## What decides whether a project goes ahead
 
-**The price of a tonne.** CCS adds cost and seldom adds a product to sell, so revenue comes from policy. In the United States, the 45Q tax credit pays [USD 85 per tonne](https://www.eia.gov/todayinenergy/detail.php?id=65764) stored. The [International Energy Agency (IEA)](https://www.iea.org/commentaries/policy-and-financing-momentum-sustain-ccus-progress-despite-setbacks) reports that US projects costing more than that, typically in industry and power, have faced delays and cancellations. Fertiliser and bioethanol plants, where capture is cheap, can work within the credit.
+**The price of a tonne.** CCS adds cost and seldom adds a product to sell, so revenue comes from policy. In the United States, the [Section 45Q tax credit](https://www.law.cornell.edu/uscode/text/26/45Q) can provide up to USD 85 per metric tonne of CO₂ captured at qualifying industrial facilities and power plants and permanently stored underground. The full amount depends on meeting the law's requirements, including wage and apprenticeship rules. The [International Energy Agency (IEA)](https://www.iea.org/commentaries/policy-and-financing-momentum-sustain-ccus-progress-despite-setbacks) reports that US projects costing more than that, typically in industry and power, have faced delays and cancellations. Fertiliser and bioethanol plants, where capture is cheap, can work within the credit.
 
 **Who carries the risk between the parties.** If the storage site is late, the capture plant has nowhere to send its CO₂. If the capture plant is late, the pipeline earns nothing. The IEA counts more than USD 15 billion of commercial debt raised for the sector in two years, around 85% of it in the UK, where long-term contracts, compensation across the chain, and a government backstop cover much of this risk.
 
@@ -80,5 +80,11 @@ Questions 4 and 7 are contract questions, and they are easier to settle before t
 CCS is not a substitute for cutting emissions. It is an option for the part that cannot be avoided, and for cement and some chemicals that part is large. Where it fits, the chemistry is rarely the hardest question. The contracts and the revenue are.
 
 DKC led the [feasibility study of a blue ammonia project with carbon capture in Alberta](/projects/63), including the market analysis, the financial model, and the CCS-linked revenue case. For a wider view of policy and financing, see our [carbon capture market page](/markets/carbon-capture). If you are considering a CCS project, [contact us](/contact).
+
+## References
+
+- IPCC (2005). [Special Report on Carbon Dioxide Capture and Storage](https://www.ipcc.ch/report/carbon-dioxide-capture-and-storage/). Summary for Policymakers, Technical Summary, and Chapter 5.
+- IPCC (2022). [Climate Change 2022: Mitigation of Climate Change](https://www.ipcc.ch/report/ar6/wg3/). Working Group III, Summary for Policymakers, Section C.4.6.
+- United States Code. [26 U.S.C. § 45Q, Credit for carbon oxide sequestration](https://www.law.cornell.edu/uscode/text/26/45Q).
 
 *Figures are as of December 2026. 2026 emissions are a projection. This article is general information, not investment, tax, or legal advice.*
