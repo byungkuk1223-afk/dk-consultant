@@ -17,7 +17,7 @@ const BUTTON: React.CSSProperties = { background: NAVY, color: "#fff", border: "
 
 const MAP_QUERY = "10-7+Hwangsaeul-ro+258beon-gil,+Bundang-gu,+Seongnam-si,+Gyeonggi-do";
 const DETAILS: { label: string; value: string; href?: string }[] = [
-  { label: "ADDRESS", value: "#303, Gana Plaza, 10-7, Hwangsaeul-ro 258 beon-gil,\nBundang-gu, Seongnam-si, Gyeonggi-do 13595, Korea" },
+  { label: "ADDRESS", value: "3F, Gana Plaza, 10-7, Hwangsaeul-ro 258 beon-gil,\nBundang-gu, Seongnam-si, Gyeonggi-do 13595, Korea" },
   { label: "TEL", value: "+82 31 603 4845", href: "tel:+82316034845" },
   { label: "FAX", value: "+82 31 603 0079" },
   { label: "MAIL", value: "dkc_info@dk-consultant.com", href: "mailto:dkc_info@dk-consultant.com" },
@@ -130,8 +130,7 @@ export default function ContactPage() {
                   <div style={{ background: "#f6f8fb", padding: "16px 18px", margin: "20px 0 14px", fontFamily: F, fontSize: 13, lineHeight: "21px", color: "#55606d" }}>
                     <p><b>{tr("Purpose:")}</b> {tr("to receive and answer your inquiry.")}</p>
                     <p><b>{tr("Items:")}</b> {tr("name, e-mail, mobile number, inquiry title and content.")}</p>
-                    <p><b>{tr("Retention:")}</b> {tr("five years from receipt, then destroyed.")}</p>
-                    <p><b>{tr("Overseas processing:")}</b> {tr("the form is delivered through Vercel Inc. (United States).")}</p>
+                    <p><b>{tr("Retention:")}</b> {tr("one year after the inquiry has been handled, then destroyed.")}</p>
                     <p style={{ marginTop: 6 }}>{tr("You may refuse consent; in that case, please contact us by e-mail or telephone instead of this form.")}</p>
                     <p>{tr("Full details:")}{" "}<a href={lnk("/privacy")} style={{ color: "#416ab3", textDecoration: "underline" }}>{tr("Privacy Policy")}</a></p>
                   </div>

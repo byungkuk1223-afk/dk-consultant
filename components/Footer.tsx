@@ -17,7 +17,7 @@ export default function Footer() {
           <a href={lnk("/")}><img src="/logo-wordmark.png" alt={tr("DK Consultants")} width={606} height={81} loading="lazy" decoding="async" style={{ height: 26, width: "auto", filter: "brightness(0) invert(1)", marginBottom: 20 }} /></a>
           <p style={{ fontSize: 13, lineHeight: 1.8, color: "#fff" }}>{tr("DK Consultants (DKC)")}</p>
           <p style={{ fontSize: 13, lineHeight: 1.8, fontWeight: 300 }}>
-            {tr("#303, Gana Plaza, 10-7, Hwangsaeul-ro 258 beon-gil,")}<br />{tr("Bundang-gu, Seongnam-si, Gyeonggi-do 13595, Korea")}</p>
+            {tr("3F, Gana Plaza, 10-7, Hwangsaeul-ro 258 beon-gil,")}<br />{tr("Bundang-gu, Seongnam-si, Gyeonggi-do 13595, Korea")}</p>
           <p style={{ fontSize: 13, lineHeight: 1.8, fontWeight: 300, marginTop: 8 }}>
             {tr("Tel. +82 31 603 4845 · Fax. +82 31 603 0079")}<br />{tr("dkc_info@dk-consultant.com")}</p>
         </div>

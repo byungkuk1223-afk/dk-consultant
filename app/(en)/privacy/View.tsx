@@ -27,7 +27,7 @@ const SECTIONS: { t: string; p: (string | string[])[] }[] = [
   {
     t: "3. Retention period",
     p: [
-      "Inquiry information is kept for five (5) years from receipt, or for a longer period where another law requires it, and is then destroyed.",
+      "Inquiry information is kept for one (1) year after the inquiry has been handled, or for a longer period where another law requires it, and is then destroyed.",
     ],
   },
   {

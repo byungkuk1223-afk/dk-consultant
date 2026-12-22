@@ -109,7 +109,7 @@ export const organizationLd = {
   sameAs: ["https://www.youtube.com/@DK_Consultants_DKC"],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "#303, Gana Plaza, 10-7, Hwangsaeul-ro 258beon-gil, Bundang-gu",
+    streetAddress: "3F, Gana Plaza, 10-7, Hwangsaeul-ro 258beon-gil, Bundang-gu",
     addressLocality: "Seongnam-si",
     addressRegion: "Gyeonggi-do",
     postalCode: "13595",
